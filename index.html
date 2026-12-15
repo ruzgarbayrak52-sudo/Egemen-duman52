@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Egemen İçin Özel Sürpriz</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      background: radial-gradient(circle at top, #181c2e 0%, #090b10 100%);
+      color: #ffffff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 20px;
+    }
+    .glow {
+      position: fixed; width: 300px; height: 300px; border-radius: 50%;
+      filter: blur(90px); opacity: 0.35; z-index: 0; pointer-events: none;
+    }
+    .glow-1 { background: #7c3aed; top: -60px; left: -60px; }
+    .glow-2 { background: #ec4899; bottom: -60px; right: -60px; }
+    .container {
+      position: relative; z-index: 1; width: 100%; max-width: 440px;
+      background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 28px; padding: 36px 24px; text-align: center;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+    }
+    .screen { display: none; animation: fadeSlideIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .screen.active { display: block; }
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(18px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    h1 {
+      font-size: 1.95rem; font-weight: 800; line-height: 1.25; margin-bottom: 14px;
+      background: linear-gradient(135deg, #ffffff 0%, #c4b5fd 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .subtitle { font-size: 1.05rem; color: #cbd5e1; line-height: 1.5; margin-bottom: 28px; }
+    .funny-box {
+      display: none; background: rgba(236, 72, 153, 0.16);
+      border: 1px solid rgba(236, 72, 153, 0.4); color: #fbcfe8;
+      padding: 14px 16px; border-radius: 16px; font-size: 0.98rem;
+      margin-bottom: 22px; animation: shake 0.45s ease-in-out;
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-7px); }
+      50% { transform: translateX(7px); }
+      75% { transform: translateX(-5px); }
+    }
+    .btn-group { display: flex; flex-direction: column; gap: 14px; }
+    button {
+      width: 100%; padding: 18px 24px; font-size: 1.15rem; font-weight: 700;
+      border: none; border-radius: 18px; cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.2s ease;
+    }
+    button:active { transform: scale(0.96); }
+    .btn-primary {
+      background: linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%);
+      color: #ffffff; box-shadow: 0 10px 25px -5px rgba(139, 92, 246, 0.55);
+    }
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.08); color: #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .photo-wrapper {
+      position: relative; padding: 5px; border-radius: 22px;
+      background: linear-gradient(270deg, #8b5cf6, #ec4899, #3b82f6, #8b5cf6);
+      background-size: 300% 300%;
+      animation: gradientBorder 4s ease infinite, photoReveal 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      box-shadow: 0 0 35px rgba(236, 72, 153, 0.45); margin-bottom: 20px;
+    }
+    @keyframes gradientBorder {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    @keyframes photoReveal {
+      from { opacity: 0; transform: scale(0.82) rotate(-2deg); }
+      to { opacity: 1; transform: scale(1) rotate(0deg); }
+    }
+    .photo-wrapper img {
+      display: block; width: 100%; max-height: 55dvh; object-fit: cover;
+      border-radius: 18px; background: #0f172a;
+    }
+    .caption { font-size: 1.15rem; font-weight: 700; color: #f8fafc; margin-bottom: 18px; }
+  </style>
+</head>
+<body>
+  <div class="glow glow-1"></div>
+  <div class="glow glow-2"></div>
+  <div class="container">
+    <div id="screen-1" class="screen active">
+      <h1>Egemen, hazır mısın?</h1>
+      <p class="subtitle">Seni bekleyen küçük ama çok özel bir şey var...</p>
+      <div id="funny-1" class="funny-box"></div>
+      <div class="btn-group">
+        <button class="btn-primary" onclick="goToScreen2()">Evet</button>
+        <button class="btn-secondary" onclick="rejectStep1()">Hayır</button>
+      </div>
+    </div>
+    <div id="screen-2" class="screen">
+      <h1>Şimdi sana çok özel bir fotoğraf göstereceğim.</h1>
+      <p class="subtitle">Görmeye gerçekten hazır olduğuna emin misin?</p>
+      <div id="funny-2" class="funny-box"></div>
+      <div class="btn-group">
+        <button class="btn-primary" onclick="showPhoto()">Göster</button>
+        <button class="btn-secondary" onclick="rejectStep2()">Gösterme</button>
+      </div>
+    </div>
+    <div id="screen-3" class="screen">
+      <div class="photo-wrapper">
+        <img id="surprise-photo" src="" alt="Özel Fotoğraf" />
+      </div>
+      <p class="caption">İşte o özel an! ✨</p>
+      <button class="btn-secondary" onclick="resetSite()">Başa Dön</button>
+    </div>
+  </div>
+  <script>
+    const VARSAYILAN_FOTOGRAF = "https://ibb.co/QvkPGWMD";
+    const mesajlar1 = [
+      "Emin misin? Bu fırsatı kaçırmak istemezsin, tekrar düşün! 👀",
+      "Hayır seçeneği şu an bakımda, bence 'Evet'e basmalısın! 😄",
+      "Hadi ama Egemen, merak etmiyor musun? Tekrar soruyorum!"
+    ];
+    const mesajlar2 = [
+      "Buraya kadar gelmişken görmeden gitmek olmaz! 🙈",
+      "Gözlerini kapatıp açsan bile görmen lazım, bas şu 'Göster'e! 🔥",
+      "Sistem 'Gösterme' butonunu kabul etmiyor, tekrar dene! 😉"
+    ];
+    let sayac1 = 0;
+    let sayac2 = 0;
+    document.getElementById("surprise-photo").src = VARSAYILAN_FOTOGRAF;
+    function switchScreen(id) {
+      document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+    }
+    function goToScreen2() {
+      document.getElementById("funny-1").style.display = "none";
+      switchScreen("screen-2");
+    }
+    function rejectStep1() {
+      const box = document.getElementById("funny-1");
+      box.textContent = mesajlar1[sayac1 % mesajlar1.length];
+      box.style.display = "none";
+      void box.offsetWidth;
+      box.style.display = "block";
+      sayac1++;
+    }
+    function showPhoto() {
+      document.getElementById("funny-2").style.display = "none";
+      switchScreen("screen-3");
+    }
+    function rejectStep2() {
+      const box = document.getElementById("funny-2");
+      box.textContent = mesajlar2[sayac2 % mesajlar2.length];
+      box.style.display = "none";
+      void box.offsetWidth;
+      box.style.display = "block";
+      sayac2++;
+    }
+    function resetSite() {
+      sayac1 = 0;
+      sayac2 = 0;
+      switchScreen("screen-1");
+    }
+  </script>
+</body>
+</html>
